@@ -12,7 +12,7 @@ on:
 jobs:
   sync-json-data:
     # Use the latest version of Ubuntu as the runner environment
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     steps:
       # Check out the code at the specified pull request head commit
