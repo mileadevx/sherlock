@@ -26,7 +26,7 @@ on:
 
 jobs:
   tox-lint:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     # Linting is ran through tox to ensure that the same linter
     # is used by local runners
     steps:
@@ -42,13 +42,13 @@ jobs:
       - name: Run tox linting environment
         run: tox -e lint
   tox-matrix:
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     strategy:
       # We want to know what specicic versions it fails on
       fail-fast: false
       matrix:
         os: [
-          self-hosted,
+          ubuntu-latest,
           windows-latest,
           macos-latest,
         ]
@@ -72,7 +72,7 @@ jobs:
       - name: Run tox
         run: tox
   docker-build-test:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
